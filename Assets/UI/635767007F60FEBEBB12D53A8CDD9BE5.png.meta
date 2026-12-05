@@ -1,0 +1,218 @@
+fileFormatVersion: 2
+guid: 8e3d32624f659d042b6ef55df3b7d0c9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5023717833425313539
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_0
+  - first:
+      213: 3531327025023938922
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_1
+  - first:
+      213: 1295283995317957892
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_2
+  - first:
+      213: -3517301738724505505
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_3
+  - first:
+      213: 607000004808154552
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_4
+  - first:
+      213: -3598506208196770568
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_5
+  - first:
+      213: -859817289236431175
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_6
+  - first:
+      213: 2144657083959493650
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_7
+  - first:
+      213: -9090481798977881566
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_8
+  - first:
+      213: -7411963105575172342
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_9
+  - first:
+      213: -3079644591170838219
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_10
+  - first:
+      213: 5268048841106775779
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_11
+  - first:
+      213: -3955177658235710831
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_12
+  - first:
+      213: 3350593395776376274
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_13
+  - first:
+      213: -3244456951208298339
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_14
+  - first:
+      213: 2416929464269112591
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_15
+  - first:
+      213: 6488708671372080587
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_16
+  - first:
+      213: -9150212126032704443
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_17
+  - first:
+      213: -5872148093634173565
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_18
+  - first:
+      213: -5803754787655660039
+    second: 635767007F60FEBEBB12D53A8CDD9BE5_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 635767007F60FEBEBB12D53A8CDD9BE5_0
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 253
+        width: 1409
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30f5c11b0c4d7b540800000000000000
+      internalID: 5023717833425313539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4b625c789b57f2d4b8d5a0a052d63906
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":666.0,"y":666.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      635767007F60FEBEBB12D53A8CDD9BE5_0: 5023717833425313539
+      635767007F60FEBEBB12D53A8CDD9BE5_1: 3531327025023938922
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

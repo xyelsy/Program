@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MagicTower1to2
+  m_Controller: {fileID: 9100000, guid: 6e7572de29f2efa419334bac59e0a701, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 3faf01036a27b3742ba6757341f1b72f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: c240832982fdacf4faea5fb62012e728, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 5ba01b747b63bbc46a3b2004a94d9e1a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 3227cef9291e8064dbe8c417184bec93, type: 2}
