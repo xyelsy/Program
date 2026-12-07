@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: LaserTower1to2
+  m_Controller: {fileID: 9100000, guid: ed9690293a675944784b55090263a0c6, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 335e936ddf9922b46b9efda94f6bf061, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 5652a465b42afbe4abbf1f2e2db83554, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 2cfad6af00acad5439c9530ecb8096fb, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 37aac1503296f9348bd9ed2eccacae37, type: 2}

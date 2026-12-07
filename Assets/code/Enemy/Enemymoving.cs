@@ -12,6 +12,7 @@ public class Enemymoving : MonoBehaviour
     private bool arrived = false;
     private float baseScaleX;   // 记录原始缩放，避免反复翻转变形
 
+    private bool paused;//暂停
     private void Awake()
     {
         attr=GetComponent<Enemyattribute>();
@@ -35,6 +36,8 @@ public class Enemymoving : MonoBehaviour
 
     private void Update()
     {
+        if (paused) 
+            return;
         if (arrived || path == null || path.waypoints.Count == 0)
             return;
 
@@ -65,7 +68,10 @@ public class Enemymoving : MonoBehaviour
 
 
     }
-
+    public void SetPaused(bool value)
+    {
+        paused = value;
+    }
     private void Advance()
     {
         if (index >= path.waypoints.Count - 1) //到达最后一个节点

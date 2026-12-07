@@ -17,6 +17,13 @@ public class TowerBullet : MonoBehaviour
     public TowerAttack towerAttack;
     [Header("塔攻击时的音效")]
     public AudioClip audio;
+    [Header("激光模式")]
+    public bool isLaser;             // 勾上就是激光塔
+    public float laserDuration = 0.15f;   // 光束停留时间
+    public float laserWidth = 0.12f;      // 光束粗细
+    public float laserLength = 1f;     //一小段的长度
+    public float laserLifeTime = 1f;  // 命中后继续飞多久
+    public float laserHitRadius = 0.2f;   // 判定粗细（比线宽略大一点）
     private AudioSource audioSource;
 
     private float timer;
@@ -68,6 +75,12 @@ public class TowerBullet : MonoBehaviour
     {
         GameObject go = GetBullet();
 
+        if (isLaser)//激光塔逻辑
+        {
+            StartCoroutine(FlyLaser(go, t));
+            return;
+        }
+
         go.transform.position = bullet.transform.position;
         Vector3 dir = t.position - go.transform.position;
         go.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
@@ -104,6 +117,17 @@ public class TowerBullet : MonoBehaviour
             sr.enabled = true;
             if (templateSr != null) 
                 sr.sprite = templateSr.sprite;   // 恢复成子弹图
+        }
+
+        LineRenderer line = go.GetComponent<LineRenderer>();//激光塔
+        if (line != null)
+        {
+            line.enabled = true;
+            line.useWorldSpace = true;
+            line.startWidth = laserWidth;
+            line.endWidth = laserWidth;
+            line.startColor = new Color(1f, 1f, 1f, 0.2f);
+            line.endColor = Color.white;
         }
     }
 
@@ -147,6 +171,85 @@ public class TowerBullet : MonoBehaviour
             go.transform.position += dir.normalized * step;
             yield return null;
         }
+    }
+
+    private IEnumerator FlyLaser(GameObject go, Transform t)
+    {
+        LineRenderer line = go.GetComponent<LineRenderer>();
+        if (line == null) 
+        { 
+            go.SetActive(false); 
+            yield break; 
+        }
+
+        Vector3 head = bullet.transform.position;
+        Vector3 dir = (t.position - head).normalized;   // 发射时定死方向
+
+        line.useWorldSpace = true;
+        line.startWidth = laserWidth;
+        line.endWidth = laserWidth;
+
+        if (anim != null) anim.SetBool("isAttack", true);
+        if (audioSource != null) audioSource.PlayOneShot(audio);
+
+        // 记录已经打过的敌人，避免同一只被打多次
+        HashSet<Enemyattribute> damaged = new HashSet<Enemyattribute>();
+
+        float totalDistance = bulletSpeed * laserLifeTime;   // 总共飞多远
+        float travelled = 0f;
+
+        while (travelled < totalDistance)
+        {
+            float step = bulletSpeed * Time.deltaTime;
+
+            // ★ 每帧扫一遍光束覆盖的区域
+            CheckHits(head, dir, step, damaged);
+
+            head += dir * step;
+            travelled += step;
+
+            DrawBeam(line, head, dir);
+            yield return null;
+        }
+
+        go.SetActive(false);
+    }
+
+    private void CheckHits(Vector3 head, Vector3 dir, float step, HashSet<Enemyattribute> damaged)
+    {
+        // 光束的尾巴 → 头部，就是这一帧要扫的范围
+        Vector3 tail = head - dir * laserLength;
+        float distance = laserLength + step;      // 多扫一步，防止高速漏检
+
+        RaycastHit2D[] hits = Physics2D.CircleCastAll(tail, laserHitRadius, dir, distance);
+
+        foreach (RaycastHit2D h in hits)
+        {
+            if (h.collider == null) continue;
+            if (!h.collider.CompareTag("Enemy")) continue;
+
+            Enemyattribute enemy = h.collider.GetComponent<Enemyattribute>();
+            if (enemy == null) continue;
+            if (damaged.Contains(enemy)) continue;   // 这只已经打过了
+
+            damaged.Add(enemy);
+            Hit(enemy);                              // 造成伤害
+        }
+    }
+    private void DrawBeam(LineRenderer line, Vector3 head, Vector3 dir)
+    {
+        line.SetPosition(0, head - dir * laserLength);   // 尾巴
+        line.SetPosition(1, head);                       // 头部
+    }
+
+    private void Hit(Enemyattribute enemy)
+    {
+        if (enemy == null) return;
+
+        if (towerAttack != null)
+            towerAttack.HitEnemy(enemy);
+
+        // 以后加灼烧、减速、特效都写这里
     }
     public void ChangeAnim()//动画结尾调用
     {

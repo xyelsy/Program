@@ -14,6 +14,13 @@ public class Enemyattribute : MonoBehaviour
     [Header("死亡增加金币数量及UI")]
     public int dyingaddcoin;
     public GameObject coin;
+    [Header("中途加血")]
+    public bool canHeal;            
+    public int healAmount = 20;       
+    public float healStopTime = 2f;
+    private float healCooldownTimer;
+
+    private bool isHealing;            
     [Header("减速状态")]
     private float slowMultiplier = 1f;  
     private float slowTimer;             // 剩余减速时间
@@ -35,6 +42,7 @@ public class Enemyattribute : MonoBehaviour
     }
     private void Update()
     {
+        healCooldownTimer -= Time.deltaTime;
         if (slowTimer > 0f)
         {
             slowTimer -= Time.deltaTime;
@@ -45,7 +53,13 @@ public class Enemyattribute : MonoBehaviour
             }
         }
 
-        if(Vector2.Distance(CrystalHealth.Instance.Point.position,transform.position)<=distance)
+        if (canHeal && !isHealing && health > 0 && health < maxhealth * 0.6 && healCooldownTimer <= 0f) 
+        {
+            healCooldownTimer = 8.0f;
+            StartCoroutine(HealRoutine());
+        }
+
+        if (Vector2.Distance(CrystalHealth.Instance.Point.position,transform.position)<=distance)
         {
             CrystalHealth.Instance.EnemyReach();
 
@@ -71,10 +85,15 @@ public class Enemyattribute : MonoBehaviour
         slowTimer = 0f; 
         if (col != null) 
             col.enabled = true;
+
+        isHealing = false;
+
         health = maxhealth;
         if (anim != null)
         {
             anim.SetBool("isDead", false);
+            if (canHeal)
+                anim.SetBool("isHeal", false);
         }
         if (coin!=null)
             coin.SetActive(false);
@@ -115,6 +134,34 @@ public class Enemyattribute : MonoBehaviour
             move.enabled = false;
     }
 
+    private System.Collections.IEnumerator HealRoutine()//加血协程
+    {
+        isHealing = true;
+
+        var move = GetComponent<Enemymoving>();
+        if (move != null) 
+            move.SetPaused(true);
+
+        if (anim != null)
+            anim.SetBool("isHeal", true);
+
+        yield return new WaitForSeconds(healStopTime);
+
+        if (health <= 0)//停止时死亡
+        {
+            isHealing = false;
+            yield break;
+        }
+
+        health = Mathf.Min(maxhealth, health + healAmount);
+        if (healthbar != null) 
+            healthbar.ChangeBar();
+
+        if (move != null) 
+            move.SetPaused(false);
+
+        isHealing = false;
+    }
     public void EnemyDead()
     {
         if(anim!=null)
@@ -128,6 +175,12 @@ public class Enemyattribute : MonoBehaviour
         else
             Destroy(gameObject);
     }
+    public void EnemyHeal()
+    {
+        if (anim != null)
+            anim.SetBool("isHeal", false);
+    }
+
     public void SlowDown(float amount, float duration)
     {
         float factor = Mathf.Clamp01(1f - amount);          
