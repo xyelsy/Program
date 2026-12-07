@@ -1,7 +1,8 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
-using System.Collections;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class EndBox : MonoBehaviour
@@ -10,6 +11,9 @@ public class EndBox : MonoBehaviour
     public Sprite[] image;
     [Header("Í¼Æ¬¼ä¸ô")]
     public float frameInterval;
+    [Header("½±Àø")]
+    public GameObject prize;
+
     private Image sr;
     private void Awake()
     {
@@ -32,6 +36,10 @@ public class EndBox : MonoBehaviour
             sr.sprite = image[i];
             yield return new WaitForSecondsRealtime(frameInterval);
         }
+        Map.level++;
+        prize.SetActive(true);
+        gameObject.SetActive(false);
 
     }
+
 }

@@ -94,6 +94,8 @@ public class Enemyattribute : MonoBehaviour
             anim.SetBool("isDead", false);
             if (canHeal)
                 anim.SetBool("isHeal", false);
+            anim.Rebind();        // 状态机回到默认状态
+            anim.Update(0f);      // 立刻结算一帧
         }
         if (coin!=null)
             coin.SetActive(false);

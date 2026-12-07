@@ -216,7 +216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemyattribute
   maxhealth: 35
   health: 0
-  speed: 1.5
+  speed: 2
   healthbar: {fileID: 7105851456810748623}
   dyingaddcoin: 10
   coin: {fileID: 160784235057763821}
