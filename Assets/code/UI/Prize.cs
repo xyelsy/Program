@@ -12,6 +12,8 @@ public class Prize : MonoBehaviour
     private float timer;
     private void Update()
     {
+        if (Time.timeScale != 1.0f)
+            Time.timeScale = 1.0f;
         timer += Time.deltaTime;
         if(timer>=time)
         {

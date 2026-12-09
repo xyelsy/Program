@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.IO;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Enemypool : MonoBehaviour
@@ -16,7 +18,7 @@ public class Enemypool : MonoBehaviour
     public Transform firstpoint;
 
     [Header("敌人要走的路径")]
-    public Enemypath path;
+    public Enemypath[] paths;
 
     [Header("下一波倒计时UI")]
     public GameObject nextwaveUI;
@@ -53,7 +55,7 @@ public class Enemypool : MonoBehaviour
         return go;
     }
 
-    public GameObject Spawn(int type)
+    public GameObject Spawn(int type, int pathIndex)
     {
         if (enemyPrefabs == null || enemyPrefabs.Length == 0) 
             return null;
@@ -61,35 +63,45 @@ public class Enemypool : MonoBehaviour
         if (type < 0 || type >= enemyPrefabs.Length)
             type = 0;                       // 类型填错了就退回第一种
 
+        if (paths == null || paths.Length == 0) 
+            return null;
+        if (pathIndex < 0 || pathIndex >= paths.Length) 
+            pathIndex = 0;
+
         spawnTotal++;
 
         foreach (GameObject g in pool[type])
         {
             if (!g.activeSelf)
             {
-                Activate(g);
+                Activate(g, pathIndex);
                 return g;
             }
         }
 
         GameObject go = CreateEnemy(type);
         pool[type].Add(go);
-        Activate(go);
+        Activate(go, pathIndex);
         return go;
     }
 
     // 兼容旧代码：不传类型 = 第一种
-    public GameObject Spawn() => Spawn(0);
-
-    private void Activate(GameObject go)
+    public GameObject Spawn(int type) => Spawn(type, 0);
+    public GameObject Spawn() => Spawn(0, 0);
+    private void Activate(GameObject go, int pathIndex)
     {
-        if (firstpoint != null)
-            go.transform.position = firstpoint.position;
-
         Enemymoving move = go.GetComponent<Enemymoving>();
-        if (move != null)
+
+        if (move != null && paths != null && paths.Length > 0)
         {
-            move.path = path;
+            move.path = paths[pathIndex];
+
+            // 起点用这条路线自己的第一个路点
+            if (move.path != null && move.path.waypoints.Count > 0 && move.path.waypoints[0] != null)
+                go.transform.position = move.path.waypoints[0].position;
+            else if (firstpoint != null)
+                go.transform.position = firstpoint.position;
+
             move.enabled = true;
         }
 

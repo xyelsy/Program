@@ -5200,10 +5200,13 @@ MonoBehaviour:
   back: {fileID: 1724608477}
   image:
   - {fileID: 666984946}
+  - {fileID: 1847096299}
   text:
   - {fileID: 1492794067}
+  - {fileID: 1422957584}
   time:
   - 46
+  - 160
 --- !u!1 &694255799
 GameObject:
   m_ObjectHideFlags: 0
@@ -5692,15 +5695,15 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: f7dc350b985a50f4699b90eaf703fc15, type: 3}
+  m_Resource: {fileID: 8300000, guid: 3a497870d16c56542abaabae7f73667b, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.24
   m_Pitch: 1
   Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 150
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500
@@ -5886,7 +5889,7 @@ MonoBehaviour:
   boomFrames: []
   boomFrameTime: 0.1
   towerAttack: {fileID: 776390896}
-  audio: {fileID: 8300000, guid: f7dc350b985a50f4699b90eaf703fc15, type: 3}
+  audio: {fileID: 8300000, guid: 3a497870d16c56542abaabae7f73667b, type: 3}
   isLaser: 1
   laserDuration: 0.15
   laserWidth: 0.12
@@ -7926,6 +7929,7 @@ MonoBehaviour:
   - 138.5
   - 139
   enemyType: 000000000000000000000000000000000100000001000000000000000000000002000000020000000100000001000000010000000100000002000000020000000200000002000000020000000200000001000000010000000100000000000000000000000000000002000000020000000200000002000000020000000100000001000000010000000100000001000000020000000200000002000000020000000200000002000000020000000200000002000000i
+  enemyPath: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000i
   wavestarttime:
   - 10
   - 35
@@ -10760,7 +10764,8 @@ MonoBehaviour:
   - {fileID: 5825650942714763495, guid: 818d81fccb2037f49b749c2029bef918, type: 3}
   prewarm: 5
   firstpoint: {fileID: 1253838088}
-  path: {fileID: 812321995}
+  paths:
+  - {fileID: 812321995}
   nextwaveUI: {fileID: 228591080}
   nextwavetext: {fileID: 47011101}
   timer: 0
@@ -15140,7 +15145,7 @@ RectTransform:
   m_GameObject: {fileID: 1810251370}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 9.05, y: 9.05, z: 9.05}
+  m_LocalScale: {x: 4.77, y: 4.77, z: 4.77}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1869288866}
@@ -15171,7 +15176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4289280029831570536, guid: 608cb71b815752e4d818fbb6d848b2ef, type: 3}
+  m_Sprite: {fileID: -1422072254037494005, guid: 3d1af30a808bb9a42b47c6907605439b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -15426,14 +15431,14 @@ RectTransform:
   m_GameObject: {fileID: 1869288865}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 2.13, y: 2.13, z: 2.13}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1810251371}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 42.04, y: -68.2}
+  m_AnchoredPosition: {x: 51.7, y: -121.1}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1869288867
@@ -15456,7 +15461,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u606D\u559C\u60A8\u83B7\u5F97\u65B0\u7684\u9632\u5FA1\u5854\uFF1A\u70AE\u5854\n\uFF08\u547D\u4E2D\u654C\u4EBA\u53EF\u4EE5\u9020\u6210\u51CF\u901F\u6548\u679C\uFF09"
+  m_text: "     \u606D\u559C\u60A8\u83B7\u5F97\u65B0\u7684\u6280\u80FD\uFF1A\u70B8\u5F39\n\uFF08\u53EF\u4EE5\u5BF9\u4E00\u540D\u654C\u4EBA\u9020\u6210\u5927\u91CF\u4F24\u5BB3\uFF09"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 273ff87a5719a404fae18503ffcb863b, type: 2}
   m_sharedMaterial: {fileID: -6159493282619303484, guid: 273ff87a5719a404fae18503ffcb863b, type: 2}

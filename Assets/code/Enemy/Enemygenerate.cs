@@ -10,6 +10,9 @@ public class Enemygenerate : MonoBehaviour
     [Header("每个时间点生成哪种敌人（0=第一种，1=第二种）")]
     public int[] enemyType;
 
+    [Header("每个时间点走哪条路线（0=Path，1=Path2…）")]
+    public int[] enemyPath;
+
     [Header("波次倒计时开始时间")]
     public float[] wavestarttime;
 
@@ -40,10 +43,13 @@ public class Enemygenerate : MonoBehaviour
             if (enemyType != null && index1 < enemyType.Length)
                 type = enemyType[index1];
 
-            Enemypool.Instance.Spawn(type);
+            int pathIndex = 0;
+            if (enemyPath != null && index1 < enemyPath.Length)
+                pathIndex = enemyPath[index1];
+
+            Enemypool.Instance.Spawn(type, pathIndex);
             index1++;
         }
-
         // ② 波次倒计时
         if (index2 < wavestarttime.Length && index2 < wavelasttime.Length && time >= wavestarttime[index2]) 
         {

@@ -342,7 +342,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 7
   m_MaskInteraction: 0
   m_Sprite: {fileID: 4711520723927674112, guid: 7a49e0312e6466f40a677688172d7d22, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -400,6 +400,9 @@ MonoBehaviour:
   healthbar: {fileID: 8624100494371593521}
   dyingaddcoin: 5
   coin: {fileID: 753156172521055822}
+  canHeal: 0
+  healAmount: 20
+  healStopTime: 2
 --- !u!95 &6130617732106647646
 Animator:
   serializedVersion: 7
