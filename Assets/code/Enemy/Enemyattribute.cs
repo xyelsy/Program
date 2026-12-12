@@ -19,10 +19,14 @@ public class Enemyattribute : MonoBehaviour
     public int healAmount = 20;       
     public float healStopTime = 2f;
     private float healCooldownTimer;
+    [Header("免疫伤害")]
+    public bool canimmunity = false;
+    public int immunityamount;
 
     private bool isHealing;            
     [Header("减速状态")]
-    private float slowMultiplier = 1f;  
+    private float slowMultiplier = 1f;
+   
     private float slowTimer;             // 剩余减速时间
     // [Header("自动获取的脚本")]
     private Animator anim;
@@ -105,6 +109,13 @@ public class Enemyattribute : MonoBehaviour
     }
     public void ChangeHealth(int amount)
     {
+        if(canimmunity)
+        {
+            if (-amount <= immunityamount) 
+            {
+                return;
+            }
+        }
         if (health <= 0)
             return;
         health = Mathf.Clamp(health + amount, 0, maxhealth);

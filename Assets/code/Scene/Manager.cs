@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using static UnityEngine.Rendering.DebugUI;
 
 public class Manager : MonoBehaviour
 {
@@ -7,6 +9,7 @@ public class Manager : MonoBehaviour
     public int coinadd;//√ø√Î
     private float timer;
     private float time;
+
 
     public static Manager Instance { get; private set; }
 
@@ -23,7 +26,7 @@ public class Manager : MonoBehaviour
 
     private void Update()
     {
-        if(coin<0)
+        if (coin<0)
         {
             coin = 0;
             CoinUI();
