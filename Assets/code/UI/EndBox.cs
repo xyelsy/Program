@@ -36,7 +36,12 @@ public class EndBox : MonoBehaviour
             sr.sprite = image[i];
             yield return new WaitForSecondsRealtime(frameInterval);
         }
-        Map.level++;
+        int next = Mathf.Min(Map.level + 1, 5);   // 防止重复打 加进度
+        if (next > Map.level)
+        {
+            Map.level = next;
+            Account.SaveLevel(Map.level);
+        }
         prize.SetActive(true);
         gameObject.SetActive(false);
 

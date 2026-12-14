@@ -18,12 +18,12 @@ public class TowerBullet : MonoBehaviour
     [Header("塔攻击时的音效")]
     public AudioClip audio;
     [Header("激光模式")]
-    public bool isLaser;             // 勾上就是激光塔
+    public bool isLaser;         
     public float laserDuration = 0.15f;   // 光束停留时间
     public float laserWidth = 0.12f;      // 光束粗细
     public float laserLength = 1f;     //一小段的长度
     public float laserLifeTime = 1f;  // 命中后继续飞多久
-    public float laserHitRadius = 0.2f;   // 判定粗细（比线宽略大一点）
+    public float laserHitRadius = 0.15f;   // 判定粗细（比线宽略大一点）
     private AudioSource audioSource;
 
     private float timer;
@@ -39,7 +39,8 @@ public class TowerBullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag("Enemy")) return;
+        if (!other.CompareTag("Enemy")) 
+            return;
 
         if (!enemies.Contains(other.transform))//去重，防止出现两个相同transfrom
             enemies.Add(other.transform);
@@ -47,14 +48,16 @@ public class TowerBullet : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (!other.CompareTag("Enemy")) return;
+        if (!other.CompareTag("Enemy")) 
+            return;
 
         enemies.Remove(other.transform);
     }
 
     private void Update()
     {
-        if (bullet == null) return;
+        if (bullet == null) 
+            return;
 
         // 清理已经死掉/被回收的敌人
         for (int i = enemies.Count - 1; i >= 0; i--)
@@ -63,10 +66,12 @@ public class TowerBullet : MonoBehaviour
                 enemies.RemoveAt(i);
         }
 
-        if (enemies.Count == 0) return;
+        if (enemies.Count == 0) 
+            return;
 
         timer -= Time.deltaTime;
-        if (timer > 0f) return;
+        if (timer > 0f) 
+            return;
 
         timer = interval;
         Fire(enemies[0]);         
@@ -115,7 +120,7 @@ public class TowerBullet : MonoBehaviour
         if (sr != null)
         {
             sr.enabled = true;
-            if (templateSr != null) 
+            if (templateSr != null)
                 sr.sprite = templateSr.sprite;   // 恢复成子弹图
         }
 
@@ -126,8 +131,8 @@ public class TowerBullet : MonoBehaviour
             line.useWorldSpace = true;
             line.startWidth = laserWidth;
             line.endWidth = laserWidth;
-            line.startColor = new Color(1f, 1f, 1f, 0.2f);
-            line.endColor = Color.white;
+            line.startColor = new Color(0.35f, 0.85f, 1f, 0.15f);   
+            line.endColor = new Color(0.75f, 0.95f, 1f, 1f);      
         }
     }
 
@@ -225,12 +230,16 @@ public class TowerBullet : MonoBehaviour
 
         foreach (RaycastHit2D h in hits)
         {
-            if (h.collider == null) continue;
-            if (!h.collider.CompareTag("Enemy")) continue;
+            if (h.collider == null) 
+                continue;
+            if (!h.collider.CompareTag("Enemy")) 
+                continue;
 
             Enemyattribute enemy = h.collider.GetComponent<Enemyattribute>();
-            if (enemy == null) continue;
-            if (damaged.Contains(enemy)) continue;   // 这只已经打过了
+            if (enemy == null) 
+                continue;
+            if (damaged.Contains(enemy)) 
+                continue;   // 这只已经打过了
 
             damaged.Add(enemy);
             Hit(enemy);                              // 造成伤害
