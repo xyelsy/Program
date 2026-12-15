@@ -57,6 +57,23 @@ public class CrystalHealth : MonoBehaviour
         NextHealth();
     }
 
+    public void BossReach()
+    {
+        if (isDead) 
+            return;
+
+        if (sprite != null && sprite.Length > 0)
+        {
+            index = sprite.Length - 1;
+            sr.sprite = sprite[index];
+        }
+
+        if (anim != null)
+            anim.Hurt();
+
+        GameOver();
+    }
+
     public void NextHealth()
     {
         if (sprite == null || sprite.Length == 0) 

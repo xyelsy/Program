@@ -1,7 +1,8 @@
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
-using TMPro;
 
 public class Enemyattribute : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class Enemyattribute : MonoBehaviour
     [Header("死亡增加金币数量及UI")]
     public int dyingaddcoin;
     public GameObject coin;
+    [Header("倒地音效")]
+    public AudioClip fall;
     [Header("中途加血")]
     public bool canHeal;            
     public int healAmount = 20;       
@@ -23,12 +26,19 @@ public class Enemyattribute : MonoBehaviour
     public bool canimmunity = false;
     public int immunityamount;
 
-    private bool isHealing;            
+    private bool isHealing;
+
+    [Header("一击必杀")]
+    public bool isBOSS = false;
+
     [Header("减速状态")]
     private float slowMultiplier = 1f;
    
     private float slowTimer;             // 剩余减速时间
+
     // [Header("自动获取的脚本")]
+    private AudioSource audioSource;
+
     private Animator anim;
     private TextMeshProUGUI myText;
     private Collider2D col;//碰撞体，为了保证死亡动画播放时不再继续发射
@@ -37,7 +47,9 @@ public class Enemyattribute : MonoBehaviour
 
     private void Awake()
     {
-        if(anim==null)
+        if(audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+        if (anim==null)
             anim= GetComponent<Animator>();
         if(coin!=null)
             myText=coin.GetComponentInChildren<TextMeshProUGUI>(true);
@@ -65,7 +77,10 @@ public class Enemyattribute : MonoBehaviour
 
         if (Vector2.Distance(CrystalHealth.Instance.Point.position,transform.position)<=distance)
         {
-            CrystalHealth.Instance.EnemyReach();
+            if (isBOSS)
+                CrystalHealth.Instance.BossReach();
+            else
+                CrystalHealth.Instance.EnemyReach();
 
             if (col != null)
                 col.enabled = false;
@@ -123,6 +138,8 @@ public class Enemyattribute : MonoBehaviour
             healthbar.ChangeBar();
         if(health<=0)
         {
+            if (audioSource != null)
+                audioSource.PlayOneShot(fall);
             Die();
         }
     }

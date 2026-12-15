@@ -14,6 +14,9 @@ public class EndBox : MonoBehaviour
     [Header("奖励")]
     public GameObject prize;
 
+    [Header("这是第几关（1 开始）")]
+    public int levelNumber = 1;
+
     private Image sr;
     private void Awake()
     {
@@ -36,12 +39,17 @@ public class EndBox : MonoBehaviour
             sr.sprite = image[i];
             yield return new WaitForSecondsRealtime(frameInterval);
         }
-        int next = Mathf.Min(Map.level + 1, 5);   // 防止重复打 加进度
+
+        // 打通第 N 关 → 至少应解锁到 N（Map.level 存的是"最高已解锁索引"）
+        int next = Mathf.Max(Map.level, levelNumber);
+        next = Mathf.Min(next, 5);          // 最多到索引 5（第 6 关）
+
         if (next > Map.level)
         {
             Map.level = next;
             Account.SaveLevel(Map.level);
         }
+
         prize.SetActive(true);
         gameObject.SetActive(false);
 
