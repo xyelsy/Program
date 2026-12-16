@@ -96,7 +96,6 @@ public class Enemypool : MonoBehaviour
         {
             move.path = paths[pathIndex];
 
-            // 起点用这条路线自己的第一个路点
             if (move.path != null && move.path.waypoints.Count > 0 && move.path.waypoints[0] != null)
                 go.transform.position = move.path.waypoints[0].position;
             else if (firstpoint != null)
@@ -118,7 +117,8 @@ public class Enemypool : MonoBehaviour
         timer -= Time.deltaTime;
 
         bool show = timer > 0f;
-        if (nextwaveUI != null) nextwaveUI.SetActive(show);
+        if (nextwaveUI != null) 
+            nextwaveUI.SetActive(show);
         if (show && nextwavetext != null)
             nextwavetext.text = $"The next wave of enemies: {timer:F1} s";
     }

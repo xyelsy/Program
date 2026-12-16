@@ -14,17 +14,5 @@ public class Enemypath : MonoBehaviour
             waypoints.Add(child);
     }
 
-    //private void OnDrawGizmos()
-    //{
-    //    if (waypoints == null || waypoints.Count == 0) return;
 
-    //    Gizmos.color = Color.cyan;
-    //    for (int i = 0; i < waypoints.Count; i++)
-    //    {
-    //        if (waypoints[i] == null) continue;
-    //        Gizmos.DrawWireSphere(waypoints[i].position, 0.25f);
-    //        if (i < waypoints.Count - 1 && waypoints[i + 1] != null)
-    //            Gizmos.DrawLine(waypoints[i].position, waypoints[i + 1].position);
-    //    }
-    //}
 }

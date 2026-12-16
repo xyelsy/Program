@@ -35,7 +35,7 @@ public class TowerBullet : MonoBehaviour
         audioSource=GetComponent<AudioSource>();
     }
 
-    private readonly List<Transform> enemies = new List<Transform>();   // 范围里的敌人
+    private readonly List<Transform> enemies = new List<Transform>();   
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -194,8 +194,10 @@ public class TowerBullet : MonoBehaviour
         line.startWidth = laserWidth;
         line.endWidth = laserWidth;
 
-        if (anim != null) anim.SetBool("isAttack", true);
-        if (audioSource != null) audioSource.PlayOneShot(audio);
+        if (anim != null) 
+            anim.SetBool("isAttack", true);
+        if (audioSource != null) 
+            audioSource.PlayOneShot(audio);
 
         // 记录已经打过的敌人，避免同一只被打多次
         HashSet<Enemyattribute> damaged = new HashSet<Enemyattribute>();
@@ -239,7 +241,7 @@ public class TowerBullet : MonoBehaviour
             if (enemy == null) 
                 continue;
             if (damaged.Contains(enemy)) 
-                continue;   // 这只已经打过了
+                continue;   
 
             damaged.Add(enemy);
             Hit(enemy);                              // 造成伤害
@@ -258,9 +260,8 @@ public class TowerBullet : MonoBehaviour
         if (towerAttack != null)
             towerAttack.HitEnemy(enemy);
 
-        // 以后加灼烧、减速、特效都写这里
     }
-    public void ChangeAnim()//动画结尾调用
+    public void ChangeAnim()
     {
         anim.SetBool("isAttack", false);
     }

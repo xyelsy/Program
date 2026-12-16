@@ -88,7 +88,7 @@ public class TowerLevelup : MonoBehaviour
                     levelupUI.SetActive(false);
                 }
             }
-            else if (Vector2.Distance(mouse, transform.position) >= clickRadius + 2) //µãµÃÌ«Ô¶
+            else if (Vector2.Distance(mouse, transform.position) >= clickRadius + 2)
             {
                 isPressed = false;
                 levelupUI.SetActive(false);
