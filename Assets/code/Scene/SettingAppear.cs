@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,6 +8,8 @@ public class SettingAppear : MonoBehaviour
     [Header("设置页面")]
     public GameObject panel;
     public bool issetting = false;
+    [Header("建造页面")]
+    public GameObject building;
 
     private void Update()
     {
@@ -19,8 +22,10 @@ public class SettingAppear : MonoBehaviour
             panel.SetActive(issetting);
             if (issetting)
                 Time.timeScale = 0f;
-            else
+            else if (building == null || !building.activeSelf) 
                 Time.timeScale = 1f;
+            else 
+                Time.timeScale = 0f;
         }
 
     }

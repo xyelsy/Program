@@ -8,6 +8,6 @@ public class Changescene : MonoBehaviour
 
     public void ChangeScene()
     {
-        SceneManager.LoadScene(sceneName);
+        SceneFade.LoadScene(sceneName);
     }
 }

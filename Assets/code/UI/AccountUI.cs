@@ -40,6 +40,6 @@ public class AccountUI : MonoBehaviour
     private IEnumerator GoNext()
     {
         yield return new WaitForSeconds(1.0f);
-        SceneManager.LoadScene("Enter");
+        SceneFade.LoadScene("Enter");
     }
 }

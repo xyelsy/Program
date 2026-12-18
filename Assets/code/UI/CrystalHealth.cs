@@ -31,7 +31,7 @@ public class CrystalHealth : MonoBehaviour
         }
         if (isDead && timer < 0) 
         {
-            SceneManager.LoadScene(scene);
+            SceneFade.LoadScene(scene);
         }
     }
 

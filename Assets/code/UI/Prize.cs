@@ -23,6 +23,6 @@ public class Prize : MonoBehaviour
 
     private void ChangeScene()
     {
-        SceneManager.LoadScene(sceneName);
+        SceneFade.LoadScene(sceneName);
     }
 }

@@ -17,7 +17,7 @@ public class BackHome : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         Time.timeScale = 1f;
 
-        SceneManager.LoadScene("Enter");
+        SceneFade.LoadScene("Enter");
     }
     public void OnPointerDown(PointerEventData eventdata)
     {

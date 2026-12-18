@@ -15,7 +15,7 @@ public class ReStart : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
     {
         Time.timeScale = 1f;
 
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneFade.LoadScene(SceneManager.GetActiveScene().name);
     }
     public void OnPointerDown(PointerEventData eventdata)
     {

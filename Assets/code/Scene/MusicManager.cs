@@ -74,14 +74,12 @@ public class MusicManager : MonoBehaviour
 
     private void ApplyBGM(string sceneName)
     {
-        // 这个场景配了音乐才切，没配就保持上一首
-        if (!map.TryGetValue(sceneName, out AudioClip clip)) 
+        if (!map.TryGetValue(sceneName, out AudioClip clip)) //找不到配乐
             return;
 
         Play(clip);
     }
 
-    /// <summary>切换 BGM；同一首正在播则不打断</summary>
     public void Play(AudioClip clip)
     {
         if (clip == null || bgm == null) 
