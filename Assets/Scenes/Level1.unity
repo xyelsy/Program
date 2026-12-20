@@ -5196,21 +5196,18 @@ MonoBehaviour:
   - {fileID: 414773029}
   - {fileID: 383787714}
   - {fileID: 863456101}
-  - {fileID: 1847096299}
   text:
   - {fileID: 1492794067}
   - {fileID: 257535313}
   - {fileID: 1094671901}
   - {fileID: 635616710}
   - {fileID: 1237140045}
-  - {fileID: 1422957584}
   time:
   - 0
   - 8
   - 11.5
   - 28
   - 40
-  - 100
 --- !u!114 &672574178
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10510,6 +10507,7 @@ MonoBehaviour:
   - 10
   - 10
   - 15
+  endPanel: {fileID: 1847096299}
 --- !u!4 &1060260442
 Transform:
   m_ObjectHideFlags: 0

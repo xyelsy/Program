@@ -6672,12 +6672,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Guidance
   back: {fileID: 1724608477}
-  image:
-  - {fileID: 1847096299}
-  text:
-  - {fileID: 1422957584}
-  time:
-  - 310
+  image: []
+  text: []
+  time: []
 --- !u!114 &672574178
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9987,6 +9984,7 @@ MonoBehaviour:
   - 10
   - 5
   - 20
+  endPanel: {fileID: 1847096299}
 --- !u!4 &1060260442
 Transform:
   m_ObjectHideFlags: 0

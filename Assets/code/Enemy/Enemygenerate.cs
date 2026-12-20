@@ -18,6 +18,10 @@ public class Enemygenerate : MonoBehaviour
 
     [Header("波次倒计时时长")]
     public float[] wavelasttime;
+
+    [Header("通关界面（结束宝箱）")]
+    public GameObject endPanel;
+    private bool ended;
     private float time;
     private int index1;
     private int index2;
@@ -27,6 +31,7 @@ public class Enemygenerate : MonoBehaviour
         time = 0;
         index1 = 0;
         index2 = 0;
+        ended = false;
 
     }
     private void Update()
@@ -36,7 +41,7 @@ public class Enemygenerate : MonoBehaviour
 
         time += Time.deltaTime;
 
-        // ① 生成敌人：一次处理完所有到期的时间点
+        // 生成敌人 一次处理完所有到期的时间点
         while (index1 < generatetime.Length && time >= generatetime[index1])
         {
             int type = 0;
@@ -50,11 +55,18 @@ public class Enemygenerate : MonoBehaviour
             Enemypool.Instance.Spawn(type, pathIndex);
             index1++;
         }
-        // ② 波次倒计时
+        // 波次倒计时
         if (index2 < wavestarttime.Length && index2 < wavelasttime.Length && time >= wavestarttime[index2]) 
         {
             Enemypool.Instance.timer = wavelasttime[index2];
             index2++;
+        }
+
+        if (!ended && index1 >= generatetime.Length && !Enemypool.Instance.HasActiveEnemy() && (CrystalHealth.Instance == null || !CrystalHealth.Instance.isDead)) 
+        {
+            ended = true;
+            if (endPanel != null)
+                endPanel.SetActive(true);
         }
     }
 }

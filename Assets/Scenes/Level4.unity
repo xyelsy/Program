@@ -6646,15 +6646,12 @@ MonoBehaviour:
   image:
   - {fileID: 666984946}
   - {fileID: 847429490}
-  - {fileID: 1847096299}
   text:
   - {fileID: 1492794067}
   - {fileID: 257535313}
-  - {fileID: 1422957584}
   time:
   - 0
   - 100
-  - 200
 --- !u!114 &672574178
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12321,6 +12318,7 @@ MonoBehaviour:
   - 8
   - 8
   - 10
+  endPanel: {fileID: 1847096299}
 --- !u!4 &1060260442
 Transform:
   m_ObjectHideFlags: 0

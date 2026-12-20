@@ -13,7 +13,7 @@ public class Skill : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     [Header("相机（留空自动用 Main Camera）")]
     public Camera cam;
 
-    [Header("相机到物体的距离（2D 相机在 z=-10，填 10）")]
+    [Header("相机到物体的距离")]
     public float zDistance = 10f;
 
     [Header("技能伤害")]

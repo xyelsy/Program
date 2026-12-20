@@ -40,7 +40,6 @@ public class EndBox : MonoBehaviour
             yield return new WaitForSecondsRealtime(frameInterval);
         }
 
-        // 打通第 N 关 → 至少应解锁到 N（Map.level 存的是"最高已解锁索引"）
         int next = Mathf.Max(Map.level, levelNumber);
         next = Mathf.Min(next, 5);          // 最多到索引 5（第 6 关）
 

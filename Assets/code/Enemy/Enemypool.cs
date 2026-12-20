@@ -112,6 +112,22 @@ public class Enemypool : MonoBehaviour
         go.SetActive(false);
     }
 
+    public bool HasActiveEnemy()
+    {
+        if (pool == null) 
+            return false;
+
+        foreach (var list in pool)
+        {
+            foreach (GameObject g in list)
+            {
+                if (g != null && g.activeSelf)
+                    return true;
+            }
+        }
+        return false;
+    }
+
     private void Update()
     {
         timer -= Time.deltaTime;
