@@ -781,6 +781,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: 2f5fb6c51b016424ba55425cb725b139, type: 2}
   levelupUI: {fileID: 1479401466}
   levelUp: {fileID: 1579719921}
   clickRadius: 1.2
@@ -1373,6 +1374,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: 2f5fb6c51b016424ba55425cb725b139, type: 2}
   levelupUI: {fileID: 1297686997}
   levelUp: {fileID: 1321923703}
   clickRadius: 1.2
@@ -2593,6 +2595,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: bf72ccf6445679f4fbe0e14ad176e5a9, type: 2}
   levelupUI: {fileID: 1958087460}
   levelUp: {fileID: 1984264217}
   clickRadius: 0.8
@@ -2950,6 +2953,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: bf72ccf6445679f4fbe0e14ad176e5a9, type: 2}
   levelupUI: {fileID: 1365501483}
   levelUp: {fileID: 1984264217}
   clickRadius: 0.8
@@ -3515,6 +3519,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: bf72ccf6445679f4fbe0e14ad176e5a9, type: 2}
   levelupUI: {fileID: 306153443}
   levelUp: {fileID: 1984264217}
   clickRadius: 0.8
@@ -7048,6 +7053,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: 6c2c076ca35d4154db2188d454b53cc7, type: 2}
   levelupUI: {fileID: 2104901040}
   levelUp: {fileID: 1252045210}
   clickRadius: 0.8
@@ -8422,6 +8428,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: 6c2c076ca35d4154db2188d454b53cc7, type: 2}
   levelupUI: {fileID: 1769812669}
   levelUp: {fileID: 1555143445}
   clickRadius: 0.8
@@ -10647,6 +10654,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: bf72ccf6445679f4fbe0e14ad176e5a9, type: 2}
   levelupUI: {fileID: 930606734}
   levelUp: {fileID: 1984264217}
   clickRadius: 0.8
@@ -11580,6 +11588,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: bf72ccf6445679f4fbe0e14ad176e5a9, type: 2}
   levelupUI: {fileID: 807648263}
   levelUp: {fileID: 1984264217}
   clickRadius: 0.8
@@ -13482,6 +13491,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: 2f5fb6c51b016424ba55425cb725b139, type: 2}
   levelupUI: {fileID: 1510816222}
   levelUp: {fileID: 40951693}
   clickRadius: 1.2
@@ -13793,6 +13803,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: 6c2c076ca35d4154db2188d454b53cc7, type: 2}
   levelupUI: {fileID: 1149566498}
   levelUp: {fileID: 462247144}
   clickRadius: 0.8
@@ -14846,6 +14857,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: 2f5fb6c51b016424ba55425cb725b139, type: 2}
   levelupUI: {fileID: 278984539}
   levelUp: {fileID: 1984264217}
   clickRadius: 0.8
@@ -16655,6 +16667,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: 2f5fb6c51b016424ba55425cb725b139, type: 2}
   levelupUI: {fileID: 1549694772}
   levelUp: {fileID: 568640374}
   clickRadius: 1.2
@@ -17991,6 +18004,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: 6c2c076ca35d4154db2188d454b53cc7, type: 2}
   levelupUI: {fileID: 328987707}
   levelUp: {fileID: 1128061951}
   clickRadius: 0.8
@@ -22269,6 +22283,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0b39641037be944b9a51ee77ea08328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerLevelup
+  data: {fileID: 11400000, guid: 6c2c076ca35d4154db2188d454b53cc7, type: 2}
   levelupUI: {fileID: 1608748413}
   levelUp: {fileID: 1303272980}
   clickRadius: 0.8

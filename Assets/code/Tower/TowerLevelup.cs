@@ -4,7 +4,9 @@ using UnityEngine.InputSystem;
 
 
 public class TowerLevelup : MonoBehaviour
-{ 
+{
+    [Header("塔数据")]
+    public TowerData data;
     [Header("升级UI画布")]
     public GameObject levelupUI;
     [Header("升级UI脚本")]
@@ -30,6 +32,22 @@ public class TowerLevelup : MonoBehaviour
     {
         towerBullet = GetComponent<TowerBullet>();
         towerAttack = GetComponent<TowerAttack>();
+
+        if (data != null)
+        {
+            towerAttack.damage = data.damage;
+            towerAttack.slowAmount = data.slowAmount;
+            towerAttack.slowDuration = data.slowDuration;
+
+            towerBullet.bulletSpeed = data.bulletSpeed;
+            towerBullet.interval = data.interval;
+            towerBullet.isLaser = data.isLaser;
+            towerBullet.laserDuration = data.laserDuration;
+            towerBullet.laserWidth = data.laserWidth;
+            towerBullet.laserLength = data.laserLength;
+            towerBullet.laserLifeTime = data.laserLifeTime;
+            towerBullet.laserHitRadius = data.laserHitRadius;
+        }
     }
 
     private void FixedUpdate()
